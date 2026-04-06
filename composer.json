@@ -1,0 +1,61 @@
+{
+  "name": "wp-spaghetti/wp-cron-fetcher",
+  "description": "Generic WordPress plugin to fetch, cache and display remote content via WP-Cron.",
+  "license": "GPL-3.0-or-later",
+  "type": "wordpress-plugin",
+  "keywords": [
+    "wordpress",
+    "cron",
+    "remote",
+    "fetcher",
+    "scraper"
+  ],
+  "authors": [
+    {
+      "name": "Frugan",
+      "email": "dev@frugan.it",
+      "homepage": "https://github.com/frugan-dev",
+      "role": "Developer"
+    }
+  ],
+  "homepage": "https://github.com/wp-spaghetti/wp-cron-fetcher",
+  "support": {
+    "issues": "https://github.com/wp-spaghetti/wp-cron-fetcher/issues",
+    "source": "https://github.com/wp-spaghetti/wp-cron-fetcher",
+    "docs": "https://github.com/wp-spaghetti/wp-cron-fetcher#readme"
+  },
+  "funding": [
+    {
+      "type": "custom",
+      "url": "https://buymeacoff.ee/frugan"
+    }
+  ],
+  "require": {
+    "php": ">=8.1",
+    "wp-spaghetti/wp-env": "^2.2",
+    "wp-spaghetti/wp-logger": "^2.2",
+    "yahnis-elsts/plugin-update-checker": "^5.6"
+  },
+  "require-dev": {
+    "ergebnis/composer-normalize": "^2.48",
+    "friendsofphp/php-cs-fixer": "^3.89",
+    "rector/rector": "^2.2"
+  },
+  "autoload": {
+    "psr-4": {
+      "WpSpaghetti\\WCF\\": "src/"
+    }
+  },
+  "config": {
+    "allow-plugins": {
+      "ergebnis/composer-normalize": true
+    },
+    "sort-packages": true
+  },
+  "scripts": {
+    "lint": "@lint:fix --dry-run",
+    "lint:fix": "@php -d max_execution_time=0 -d memory_limit=-1 -f ./vendor/bin/php-cs-fixer fix --diff --using-cache=no",
+    "rector": "@rector:fix --dry-run",
+    "rector:fix": "@php -d max_execution_time=0 -d memory_limit=-1 -f ./vendor/bin/rector -- process --ansi --clear-cache"
+  }
+}

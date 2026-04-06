@@ -1,0 +1,21 @@
+# Dependencies
+/vendor/
+/venv/
+composer.lock
+
+# Build
+/dist/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swo
+*.swp
+*~
+
+# Other
+/.claude*
