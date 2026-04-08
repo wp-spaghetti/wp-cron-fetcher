@@ -63,7 +63,11 @@ jobs:
 
       - name: Install Composer dependencies
         if: steps.semantic.outputs.new_release_published == 'true'
-        run: composer install --no-dev --optimize-autoloader --classmap-authoritative --no-interaction
+        run: |
+          # Install with dev dependencies to generate vendor-deps via wpify/scoper
+          composer install --optimize-autoloader --no-interaction
+          # Remove dev dependencies but keep vendor-deps folder already generated
+          composer install --optimize-autoloader --classmap-authoritative --no-dev --no-interaction
 
       - name: Create version WITH PUC
         if: steps.semantic.outputs.new_release_published == 'true'

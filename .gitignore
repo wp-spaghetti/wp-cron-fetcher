@@ -1,7 +1,7 @@
 # Dependencies
-/vendor/
+/vendor*/
 /venv/
-composer.lock
+composer*.lock
 
 # Build
 /dist/

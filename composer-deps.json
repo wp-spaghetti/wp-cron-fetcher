@@ -1,0 +1,5 @@
+  {
+  "require": {
+    "wp-spaghetti/wp-logger": "^2.2"
+  }
+}

@@ -1,7 +1,7 @@
 === WP Cron Fetcher ===
 Contributors: Frugan
 Tags: wordpress, cron, remote, fetcher, scraper
-Stable tag: 0.1.0
+Stable tag: 0.2.0
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 8.1

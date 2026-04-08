@@ -11,7 +11,7 @@ declare(strict_types=1);
  * with this source code in the file LICENSE.
  */
 
-namespace WpSpaghetti\WCF\Fetcher;
+namespace WpSpaghetti\WPCF\Fetcher;
 
 /**
  * Fetcher for the Evangelizo liturgical daily feed (https://evangelizo.org).
@@ -20,7 +20,7 @@ namespace WpSpaghetti\WCF\Fetcher;
  * Add this in your theme's functions.php or in a dependent plugin:
  *
  *   add_filter('wp_cron_fetcher_register', function (array $fetchers): array {
- *       $fetchers[] = new \WpSpaghetti\WCF\Fetcher\EvangelizoFetcher();
+ *       $fetchers[] = new \WpSpaghetti\WPCF\Fetcher\EvangelizoFetcher();
  *       return $fetchers;
  *   });
  *

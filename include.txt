@@ -4,6 +4,9 @@
 - vendor/bin/
 - vendor/symfony/console/Resources/
 + vendor/**
++ vendor-deps/
++ vendor-deps/**
++ composer-deps.json
 + composer.json
 + LICENSE
 + readme.txt

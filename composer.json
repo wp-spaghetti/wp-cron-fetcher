@@ -33,24 +33,31 @@
   "require": {
     "php": ">=8.1",
     "wp-spaghetti/wp-env": "^2.2",
-    "wp-spaghetti/wp-logger": "^2.2",
     "yahnis-elsts/plugin-update-checker": "^5.6"
   },
   "require-dev": {
     "ergebnis/composer-normalize": "^2.48",
     "friendsofphp/php-cs-fixer": "^3.89",
-    "rector/rector": "^2.2"
+    "rector/rector": "^2.2",
+    "wpify/scoper": "^3.2"
   },
   "autoload": {
     "psr-4": {
-      "WpSpaghetti\\WCF\\": "src/"
+      "WpSpaghetti\\WPCF\\": "src/"
     }
   },
   "config": {
     "allow-plugins": {
-      "ergebnis/composer-normalize": true
+      "ergebnis/composer-normalize": true,
+      "wpify/scoper": true
     },
     "sort-packages": true
+  },
+  "extra": {
+    "wpify-scoper": {
+      "folder": "vendor-deps",
+      "prefix": "WpSpaghetti\\WPCF\\Deps"
+    }
   },
   "scripts": {
     "lint": "@lint:fix --dry-run",

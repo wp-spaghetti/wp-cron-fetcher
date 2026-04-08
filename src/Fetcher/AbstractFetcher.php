@@ -11,10 +11,10 @@ declare(strict_types=1);
  * with this source code in the file LICENSE.
  */
 
-namespace WpSpaghetti\WCF\Fetcher;
+namespace WpSpaghetti\WPCF\Fetcher;
 
-use Psr\Log\LoggerInterface;
-use WpSpaghetti\WCF\Contract\FetcherInterface;
+use WpSpaghetti\WPCF\Contract\FetcherInterface;
+use WpSpaghetti\WPCF\Deps\Psr\Log\LoggerInterface;
 use WpSpaghetti\WpEnv\Environment;
 
 abstract class AbstractFetcher implements FetcherInterface

@@ -11,12 +11,12 @@ declare(strict_types=1);
  * with this source code in the file LICENSE.
  */
 
-namespace WpSpaghetti\WCF;
+namespace WpSpaghetti\WPCF;
 
-use Psr\Log\LoggerInterface;
-use WpSpaghetti\WCF\Contract\FetcherInterface;
-use WpSpaghetti\WCF\Fetcher\AbstractFetcher;
-use WpSpaghetti\WpLogger\Logger;
+use WpSpaghetti\WPCF\Contract\FetcherInterface;
+use WpSpaghetti\WPCF\Deps\Psr\Log\LoggerInterface;
+use WpSpaghetti\WPCF\Deps\WpSpaghetti\WpLogger\Logger;
+use WpSpaghetti\WPCF\Fetcher\AbstractFetcher;
 use YahnisElsts\PluginUpdateChecker\v5\PucFactory;
 
 class Plugin
@@ -210,8 +210,8 @@ class Plugin
         try {
             $updateChecker = PucFactory::buildUpdateChecker(
                 'https://github.com/wp-spaghetti/wp-cron-fetcher/',
-                WPSPAGHETTI_WCF_FILE,
-                WPSPAGHETTI_WCF_NAME
+                WPSPAGHETTI_WPCF_FILE,
+                WPSPAGHETTI_WPCF_NAME
             );
 
             // Use release assets (zip from CI/CD pipeline) instead of source archives.

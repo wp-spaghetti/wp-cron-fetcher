@@ -27,6 +27,7 @@ WP Cron Fetcher provides a lightweight framework for scheduling remote content f
 - **W3TC integration**: Automatic page cache purge after successful fetches
 - **Fallback fetch**: If a transient is missing when a shortcode is rendered, a fresh fetch is triggered automatically
 - **Logging**: Full integration with [WP Logger](https://github.com/wp-spaghetti/wp-logger) for debug and error tracking
+- **Dependency Isolation**: All dependencies are scoped via [wpify/scoper](https://github.com/wpify/scoper) to prevent conflicts with other plugins
 
 ## Requirements
 
@@ -114,10 +115,10 @@ If you use Composer to manage WordPress plugins, you can install it from this re
             "type": "package",
             "package": {
                 "name": "wp-spaghetti/wp-cron-fetcher",
-                "version": "0.1.0",
+                "version": "0.2.0",
                 "type": "wordpress-plugin",
                 "dist": {
-                    "url": "https://github.com/wp-spaghetti/wp-cron-fetcher/releases/download/v0.1.0/wp-cron-fetcher.zip",
+                    "url": "https://github.com/wp-spaghetti/wp-cron-fetcher/releases/download/v0.2.0/wp-cron-fetcher.zip",
                     "type": "zip"
                 }
             }
@@ -148,10 +149,10 @@ For installations that need updates managed via GitHub instead of WordPress.org,
             "type": "package",
             "package": {
                 "name": "wp-spaghetti/wp-cron-fetcher",
-                "version": "0.1.0",
+                "version": "0.2.0",
                 "type": "wordpress-plugin",
                 "dist": {
-                    "url": "https://github.com/wp-spaghetti/wp-cron-fetcher/releases/download/v0.1.0/wp-cron-fetcher--with-puc.zip",
+                    "url": "https://github.com/wp-spaghetti/wp-cron-fetcher/releases/download/v0.2.0/wp-cron-fetcher--with-puc.zip",
                     "type": "zip"
                 }
             }
@@ -188,7 +189,7 @@ WP Cron Fetcher does nothing on its own — you need to register one or more fet
 
 ```php
 add_filter('wp_cron_fetcher_register', function (array $fetchers): array {
-    $fetchers[] = new \WpSpaghetti\WCF\Fetcher\EvangelizoFetcher();
+    $fetchers[] = new \WpSpaghetti\WPCF\Fetcher\EvangelizoFetcher();
     return $fetchers;
 });
 ```
@@ -221,7 +222,7 @@ The shortcodes output semantic HTML with CSS classes for easy styling:
 Extend `AbstractFetcher` and implement the `FetcherInterface`:
 
 ```php
-use WpSpaghetti\WCF\Fetcher\AbstractFetcher;
+use WpSpaghetti\WPCF\Fetcher\AbstractFetcher;
 
 class MyApiFetcher extends AbstractFetcher
 {

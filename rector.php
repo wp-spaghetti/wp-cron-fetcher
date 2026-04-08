@@ -23,6 +23,8 @@ return RectorConfig::configure()
     ])
     // https://getrector.com/documentation/ignoring-rules-or-paths
     ->withSkip([
+        __DIR__.'/vendor-deps',
+
         // Ignore phpmnd false positive
         // @see https://github.com/povils/phpmnd?tab=readme-ov-file#ignoring-a-number-from-analysis
         RecastingRemovalRector::class,
